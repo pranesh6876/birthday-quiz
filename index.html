@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c3f49" />
+  <title>25 Doors to You ❤️</title>
+
+  <style>
+    :root {
+      --bg: #fff9f6;
+      --card: rgba(255, 255, 255, 0.95);
+      --primary: #7c3f49;
+      --primary-dark: #5f2d36;
+      --accent: #c9977d;
+      --text: #3d2929;
+      --muted: #765f5f;
+      --border: #ead8d3;
+      --soft: #fff1ed;
+      --success: #4e7458;
+      --error: #a94442;
+      --shadow: 0 24px 70px rgba(76, 38, 38, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, #ffece7 0, transparent 30%),
+        radial-gradient(circle at 90% 90%, #f8e5e1 0, transparent 30%),
+        var(--bg);
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 50px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .intro-card {
+      padding: 52px 38px;
+    }
+
+    .heart {
+      font-size: 54px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(36px, 8vw, 58px);
+      font-weight: 500;
+      margin: 12px 0;
+      line-height: 1.08;
+    }
+
+    h2 {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 500;
+      margin: 12px 0 18px;
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .intro-message {
+      max-width: 620px;
+      margin: 24px auto 34px;
+    }
+
+    .date {
+      color: var(--primary);
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-top: 24px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .small-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 25px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(124, 63, 73, 0.22);
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .small-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .secondary-btn {
+      background: #f3e7e3;
+      color: var(--primary-dark);
+    }
+
+    .small-btn {
+      padding: 10px 17px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .progress-track {
+      height: 7px;
+      width: 100%;
+      background: #f0dfdb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      border-radius: inherit;
+      transition: width 0.35s ease;
+    }
+
+    .door-number {
+      color: var(--accent);
+      letter-spacing: 4px;
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .door-icon {
+      font-size: 58px;
+      margin: 18px 0 4px;
+    }
+
+    .question {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .answer-area {
+      max-width: 500px;
+      margin: 24px auto 0;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 15px 18px;
+      border: 1px solid #ddc8c2;
+      border-radius: 15px;
+      outline: none;
+      background: #fffdfc;
+      color: var(--text);
+      text-align: center;
+      font-size: 17px;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(201, 151, 125, 0.12);
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .feedback {
+      min-height: 46px;
+      margin: 16px auto 0;
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 520px;
+    }
+
+    .feedback.error {
+      color: var(--error);
+    }
+
+    .feedback.hint {
+      color: #856d38;
+      background: #fff8df;
+      border: 1px solid #eadcae;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .feedback.success {
+      color: var(--success);
+    }
+
+    .memory-image {
+      display: block;
+      width: min(100%, 480px);
+      max-height: 430px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin: 22px auto;
+      box-shadow: 0 12px 30px rgba(55, 35, 35, 0.14);
+    }
+
+    .photo-caption {
+      font-size: 14px;
+      color: #8e7671;
+      margin-top: -10px;
+    }
+
+    /* Crop-photo puzzle */
+    .crop-frame {
+      width: min(100%, 440px);
+      height: 300px;
+      margin: 22px auto 10px;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 5px solid #fff;
+      box-shadow: 0 12px 30px rgba(55, 35, 35, 0.18);
+      background: #eee;
+      position: relative;
+    }
+
+    .crop-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(2.15);
+      transform-origin: center center;
+    }
+
+    .crop-label {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #f6e9e5;
+      color: #805d5d;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .reveal-card {
+      margin-top: 18px;
+      background: var(--soft);
+      border: 1px solid #efdcd7;
+      border-radius: 20px;
+      padding: 25px;
+    }
+
+    .reveal-card p {
+      margin: 0;
+      color: #624b4b;
+    }
+
+    .quote {
+      font-size: 20px;
+      line-height: 1.65;
+      color: var(--primary-dark);
+    }
+
+    .final-card {
+      padding: 46px 34px;
+    }
+
+    .final-title {
+      font-size: clamp(35px, 7vw, 52px);
+      margin: 8px 0 15px;
+      font-weight: 500;
+    }
+
+    .final-photo {
+      width: min(100%, 500px);
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 24px;
+      margin: 22px auto;
+      display: block;
+      box-shadow: 0 16px 40px rgba(55, 35, 35, 0.16);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .story {
+      display: none;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .story.visible {
+      display: block;
+      animation: fadeIn 0.55s ease;
+    }
+
+    .story-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 5px 0 10px 30px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #dfc4bc;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      padding-left: 25px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 1px #dfc4bc;
+    }
+
+    .timeline-date {
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .timeline-item h3 {
+      margin: 7px 0;
+      color: var(--primary-dark);
+    }
+
+    .timeline-item p {
+      margin: 0;
+    }
+
+    .story-photo {
+      width: 100%;
+      max-width: 520px;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-top: 15px;
+    }
+
+    .last-message {
+      margin-top: 34px;
+      padding: 30px 20px;
+      background: #fff4f0;
+      border-radius: 24px;
+      text-align: center;
+      border: 1px solid #efd9d3;
+    }
+
+    .last-message h2 {
+      color: var(--primary-dark);
+    }
+
+    .signature {
+      color: var(--primary);
+      font-size: 20px;
+      margin-top: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13px;
+      color: #9c8580;
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 14px;
+      top: -20px;
+      z-index: 1000;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        padding: 15px 10px 35px;
+      }
+
+      .card {
+        padding: 28px 18px;
+        border-radius: 23px;
+      }
+
+      .intro-card,
+      .final-card {
+        padding: 38px 18px;
+      }
+
+      .quiz-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .crop-frame {
+        height: 250px;
+      }
+
+      .timeline {
+        padding-left: 24px;
+      }
+
+      .timeline-item {
+        padding-left: 20px;
+      }
+
+      .timeline-item::before {
+        left: -22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <!-- =========================================================
+         SCREEN 1: INTRO
+         ========================================================= -->
+    <section id="introScreen" class="screen active">
+      <div class="card intro-card">
+
+        <div class="heart">❤️</div>
+
+        <div class="eyebrow">A little birthday surprise</div>
+
+        <h1>Happy 25th, Anushka</h1>
+
+        <p class="intro-message">
+          I couldn't give you the birthday celebration I had imagined this year,
+          so I decided to make something a little different.
+          <br><br>
+          There are a few doors waiting for you.
+          Behind every door is a question, a memory, a little bit of teasing,
+          or something I wanted to tell you.
+          <br><br>
+          Some answers will unlock memories.
+          Some will unlock messages.
+          And the last door has something I want you to read.
+          <br><br>
+          <strong>Let's see how well you remember us. 😉</strong>
+        </p>
+
+        <button class="primary-btn" onclick="startQuiz()">
+          Let's play ❤️
+        </button>
+
+        <div class="date">29 · 08 · 2026</div>
+
+        <div class="footer">
+          Made especially for you by Pranesh
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SCREEN 2: QUESTION
+         ========================================================= -->
+    <section id="questionScreen" class="screen">
+      <div class="card" id="questionCard">
+
+        <div class="quiz-top">
+          <span id="progressText">Door 1 of 10</span>
+          <span id="scoreText">Unlocked: 0</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div id="doorNumber" class="door-number">Door 01</div>
+
+        <div id="doorIcon" class="door-icon">🔐</div>
+
+        <div class="question">
+          <h2 id="questionTitle">Our Beginning</h2>
+          <p id="questionText"></p>
+        </div>
+
+        <!-- Normal photo for a question -->
+        <img
+          id="questionPhoto"
+          class="memory-image hidden"
+          alt="Memory"
+        />
+
+        <!-- Crop-photo puzzle -->
+        <div id="cropPuzzle" class="hidden">
+          <div class="crop-frame">
+            <img id="cropPhoto" alt="Cropped memory puzzle" />
+          </div>
+          <div class="crop-label">A tiny piece of one of our memories</div>
+        </div>
+
+        <div class="answer-area">
+
+          <input
+            id="answerInput"
+            type="text"
+            placeholder="Type your answer..."
+            autocomplete="off"
+          />
+
+          <div class="action-row">
+            <button class="primary-btn" onclick="checkAnswer()">
+              Unlock ❤️
+            </button>
+
+            <button
+              id="hintButton"
+              class="small-btn hidden"
+              onclick="showHint()"
+            >
+              💡 Give me a hint
+            </button>
+          </div>
+
+          <div id="feedback" class="feedback"></div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SCREEN 3: UNLOCKED
+         ========================================================= -->
+    <section id="messageScreen" class="screen">
+      <div class="card">
+
+        <div class="door-icon">🔓</div>
+
+        <div class="eyebrow">Door unlocked</div>
+
+        <h2 id="messageTitle"></h2>
+
+        <img
+          id="messagePhoto"
+          class="memory-image hidden"
+          alt="Unlocked memory"
+        />
+
+        <div id="photoCaption" class="photo-caption hidden"></div>
+
+        <div class="reveal-card">
+          <p id="hiddenMessage" class="quote"></p>
+        </div>
+
+        <button class="primary-btn" onclick="nextDoor()">
+          Continue →
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SCREEN 4: FINAL
+         ========================================================= -->
+    <section id="finalScreen" class="screen">
+      <div class="card final-card">
+
+        <div class="heart">❤️</div>
+
+        <div class="eyebrow">All doors unlocked</div>
+
+        <div class="final-title">
+          You remembered our story.
+        </div>
+
+        <p>
+          But there is one last thing I wanted to give you.
+        </p>
+
+        <img
+          id="finalPhoto"
+          class="final-photo"
+          src="photos/final.jpg"
+          alt="Our favourite memory"
+        />
+
+        <div class="reveal-card">
+          <p class="quote">
+            Happy 25th, Anushka ❤️
+            <br><br>
+            This birthday may not have gone exactly the way I had planned,
+            but I didn't want the day to pass without making something
+            that was completely yours.
+            <br><br>
+            These questions were just an excuse to walk through some of
+            our memories again.
+          </p>
+        </div>
+
+        <button
+          id="storyButton"
+          class="primary-btn"
+          onclick="revealStory()"
+        >
+          ✨ Show me the full story
+        </button>
+
+        <!-- Hidden until button is clicked -->
+        <div id="storySection" class="story">
+
+          <div class="story-header">
+            <div class="eyebrow">Our story</div>
+            <h2>And then there was us...</h2>
+            <p>
+              A few moments from our story so far.
+            </p>
+          </div>
+
+          <div class="timeline">
+
+            <div class="timeline-item">
+              <div class="timeline-date">The beginning</div>
+              <h3>Where it all started ❤️</h3>
+              <p>
+                It all started from Linkedin message which I did to know about you without going to parents first,
+                Then after parents meet at home, Number exchange and our discussion started on call.
+                Our first call and whatsapp message on 21st July, so much discussions, messaging on whatsapp daily starting from 21st itself,
+                Kannu bhaiya ka ghar ki pics lekar tumhe send karke tease karna, tumhara office work samajhna calls per,
+                and still secret thing, mera office visit karne check karne ke lia how my nature is actually😂.
+                confusion about your birthday as it was mentioned incorrectly
+                in biodata. These memories will always make us laugh, and mentioning these memories in words, 
+                will take us to that time.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/story1.jpeg"
+                alt="Our beginning"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Our First Meet</div>
+              <h3>Our First Meet - 27th July</h3>
+              <p>
+                The day when I traveled from home and was having in mind always that 
+                How I will meet to you? How it will be for me?
+                There were lot of questions and ovbiously will be in your mind as well.
+                but yes that day changed our life. That will always be a special day for both of us.
+                And my decision to you that I need time to understand the things, not giving proper response.
+                I know that was bad but yeah because of that only our marriage got delayed.
+                but yes this also gave us much time to understand each other as well. Sharing things to each other,
+                that makes both of us comfortable to each other and gave confidence about understanding of us.
+                That's all, but yeah this memory, The MGF mall and discussions around it where we should meet was also
+                funny, As I was not that person who goes to much restaurants and cafe and can suggest a good place.
+                but yes MGF will always be a part of the memory for us.
+                There are 2 photos I am attaching here, As these related to our first meet which made me confuse.
+                One photo I was thinking about you that you are having weight and another make me fall in love.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/story21.png"
+                alt="Favourite memory"
+              />
+              <img
+                class="story-photo"
+                src="photos/story22.png"
+                alt="Favourite memory"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Our First Trip</div>
+              <h3>Our First Trip (Mathura Vrindavan) - 11 Oct</h3>
+              <p>
+                This will always be remember as we were travelling and going on our first trip for Mathura Vrindavan,
+                we were taking food from PG and eating it in train, sitting in sleeper coach with general ticket. and heard news
+                of roka of kannu bhaiya and everyone asking you to come to Karauli, that was first trip and panic situation
+                for both of us. Although we enjoyed every moment and the best trip of Mathura Vrindavan, Boat riding, Prem palace 
+                Night outing, Hotel room very first time. Our Daily meetings at my PG makes this possible. Also that auto ride in morning
+                for Iskcon Temple, seeing other people sitting opposite of the ride direction.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/story3.jpg"
+                alt="Mathura-Vrindavan"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Our second trip - Nainital</div>
+              <h3>Our second trip Nainital - Best trip with lot of memories and good photos - 13 Dec</h3>
+              <p>
+                This is actually a first long weekend trip far away from pollution area to get some peace in life with mountains,
+                lakes, lot of masti, travelling, adventures, Bike riding, Late nights travelling, and at last fear of missing bus.
+                that really gave me shivering and a fear that I left you alone there on road with taxi and I really felt bad about
+                my decision, also my phone felt down and lost and that gave me a panic. Although the hotel guy was really good and helped.
+                but after that taught me a good lesson to plan the things and don't take things normally if you are outside, just keep things
+                simple as much and don't think about money, because money can't give you the life again to enjoy it.
+                but yeah that trip was really good and I want to go again there as that place is always in my heart and everytime it asks to come
+                again.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/story4.jpg"
+                alt="Nanital Trip"
+              />
+              <img
+                class="story-photo"
+                src="photos/story42.jpg"
+                alt="Nanital Trip"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">New year Wishes</div>
+              <h3>New year Wishes</h3>
+              <p>
+                Although nothing to add much here but I remember we were waiting to wish each other on this new year 2026 and also you 
+                did video call and kannu bhaiya also wished me, and got wishes from mummy.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/new_year.jpg"
+                alt="New Year - 2026"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Our Third trip - Lansdowne</div>
+              <h3>Our Third trip Lansdowne - peaceful time (6th Feb)</h3>
+              <p>
+                Although have not travelled much but was a peaceful time, and yes I am proud of you myself my motuuu....For me only,
+                you travelled without booking a car and we explored lot of places, trekking on mountains. But the train journey was good
+                even when returning by train, you were getting multiple calls from kannu bhaiya, mummy and papa and then we went to Ac Coach
+                and then you talked to family so that noise shouldn't reach to them.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/story5.jpg"
+                alt="Lansdowne Trip"
+              />
+              <img
+                class="story-photo"
+                src="photos/story52.jpg"
+                alt="Lansdowne Trip"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Kannu bhaiya Wedding - 22nd Feb</div>
+              <h3>Wedding Excitement</h3>
+              <p>
+                Wedding excitment was always there to me, but I was not sure to say this and to be involved in the marriage,
+                I want to be part of each function completely, Also Dance on Sangeet function but I couldn't make it and I know
+                Mummy tried a lot to get sometime for my dance as well. but yes Mummy papa tried a lot to make me involve in 
+                marriage, somehow they are knowing that we will regret on this later. and I was also understanding their feelings
+                but I was also tied, Although trying my best to be involve in every function. and kannu bhaiya ko kapde pahnana 
+                was the best feeling ever.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/story3.jpg"
+                alt="Kannu bhaiya wedding"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Our Fourth trip - Rishikesh</div>
+              <h3>Our Fourth trip - Rishikesh (11th April)</h3>
+              <p>
+                This was literally a one day trip where we haven't stayed, but we enjoyed the trip completely, going to temple by 
+                scooty riding, ram jhula, Laxman Jhula and then sitting at Ganga's Ghat for long time, capturing just random photos
+                and enjoying the chilled water in that summer time, then Ganga Aarti and Food, Juices and all and returning in the night.
+                but that one day refreshes the life completely.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/Rishikesh.jpg"
+                alt="Rishikesh Trip"
+              />
+              <img
+                class="story-photo"
+                src="photos/Rishikesh2.jpg"
+                alt="Rishikesh Trip"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">24th April 2026</div>
+              <h3>Our Roka ceremony 🎂</h3>
+              <p>
+                The day which will be most important day for us, because on this we tied together officially. we accepted each other
+                and families and agreed to spend this whole life together. took blessings from familes and god and officially got the
+                permission from family to spend time together from that day.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/roka.jpeg"
+                alt="Roka"
+              />
+              <img
+                class="story-photo"
+                src="photos/roka2.png"
+                alt="Roka"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">1st June 2026</div>
+              <h3>My birthday celebration 🎂</h3>
+              <p>
+                That was really one of the best thing which you gave to me, I was surprised completely with all the preparations,
+                and really you did hard work for the arrangements, decoration and gifts planning for me, and really each gift is 
+                worthful to me. feelings and expressions at that time was like you did everything to me, and then balaji darshan
+                together with lots of blessings, that was really one of the best day of this year. lot of memories, gifts and Also
+                mummy contribution in whole planning, I am really grateful to have you and your family in my life. Thanks for everything
+                you did that really made me happy on that day.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/pranesh_birthday.jpeg"
+                alt="Pranesh 25th birthday"
+              />
+              <img
+                class="story-photo"
+                src="photos/pranesh_birthday2.jpeg"
+                alt="Pranesh 25th birthday"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">22 June 2026</div>
+              <h3>The engagement 💍</h3>
+              <p>
+                This was the chapter where our future stopped being just a plan
+                and became something we were actually going to live.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/Engagement.jpg"
+                alt="Engagement"
+              />
+              <img
+                class="story-photo"
+                src="photos/Engagement2.jpg"
+                alt="Engagement"
+              />
+              <img
+                class="story-photo"
+                src="photos/Engagement3.jpg"
+                alt="Engagement"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Our Fifth trip - Shimla</div>
+              <h3>Our Fifth trip Shimla - Best Trip Ever (18th July)</h3>
+              <p>
+                This was really the best trip, lot of memories, best stay, complete mirror in room, Lot of photos, Memories, Excitation
+                Rainy Season, Trekking in Mountains, Best memories always and a peace in life away from office life.
+                That Ice-creme buying on ridge again and again without payment, corn, panipuri.
+                And last but not the least Toy Train excitement, lot of photos, going one seat to other and funny moments, stopping Train
+                for someone to board the train and asking driver to stop Toy train, going through ghatis, Roads, Jungles. shouting when any
+                train is passing to some underbridge and then finally a peaceful night sleeping in ac train.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/shimla.jpg"
+                alt="Shimla Trip"
+              />
+              <img
+                class="story-photo"
+                src="photos/shimla2.jpg"
+                alt="Shimla Trip"
+              />
+              <img
+                class="story-photo"
+                src="photos/shimla3.jpg"
+                alt="Shimla Trip"
+              />
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">29 August 2026</div>
+              <h3>Your birthday celebration 🎂</h3>
+              <p>
+                Today is another little chapter.
+                And I hope that whenever you see these photographs,
+                you remember that someone was thinking about you
+                and trying to make you smile.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/story5.jpg"
+                alt="25th birthday"
+              />
+            </div>
+
+
+            <div class="timeline-item">
+              <div class="timeline-date">02 December 2026</div>
+              <h3>Our next big chapter ❤️</h3>
+              <p>
+                This one hasn't happened yet.
+                And that's exactly what makes it exciting.
+                Soon we'll be starting the next chapter of our story together.
+              </p>
+              <img
+                class="story-photo"
+                src="photos/story6.jpg"
+                alt="Our future"
+              />
+            </div>
+
+          </div>
+
+          <div class="last-message">
+
+            <div class="heart">❤️</div>
+
+            <h2>One last thing...</h2>
+
+            <p class="quote">
+              25 years of you.
+              <br>
+              A beautiful collection of memories behind us.
+              <br>
+              A whole lifetime of memories still waiting for us.
+              <br><br>
+
+              I couldn't give you the birthday I had imagined,
+              but I hope I gave you something you can keep.
+              <br><br>
+
+              Thank you for being you.
+              Thank you for choosing me.
+              And thank you for making the future feel so exciting.
+              <br><br>
+
+              <strong>
+                Happy 25th Birthday, Anushka. ❤️
+              </strong>
+              <br><br>
+
+              Here's to your 25th.
+              <br>
+              Here's to our wedding.
+              <br>
+              And here's to everything that comes after.
+            </p>
+
+            <div class="signature">
+              Forever yours,<br>
+              Pranesh ❤️
+            </div>
+
+            <div class="date">
+              29 · 08 · 2026
+              <br><br>
+              ↓
+              <br><br>
+              02 · 12 · 2026
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <script>
+
+    /* ============================================================
+       PERSONALIZATION AREA
+       ------------------------------------------------------------
+       THIS IS THE MAIN PART YOU NEED TO EDIT.
+
+       For every door:
+       - title      = title shown above question
+       - question   = your question
+       - answers    = accepted answers
+       - hint       = shown after the 3rd wrong attempt
+       - message    = revealed after correct answer
+       - photo      = optional normal photo
+       - cropPhoto  = optional cropped-photo puzzle
+
+       Photo paths are relative to index.html.
+
+       Example:
+       photos/memory1.jpg
+
+       You can add multiple accepted answers.
+       ============================================================ */
+
+    const doors = [
+
+      /* ----------------------------------------------------------
+         DOOR 1
+         ---------------------------------------------------------- */
+      {
+        title: "Our Beginning",
+        question: "Where First Meet?",
+        answers: [
+          "MGF",
+          "Metropolis"
+        ],
+        hint: "Think about the place where our story actually started. 😉",
+        message:
+          "Somewhere around that first meeting, neither of us probably realised how many memories would come after it. I'm really glad that moment happened. ❤️",
+        // photo: "photos/memory1.jpg",
+        caption: "The beginning of our story."
+      },
+
+
+      /* ----------------------------------------------------------
+         DOOR 2
+         ---------------------------------------------------------- */
+    {
+        title: "A Little Memory",
+        question: "Where went for our first date without family?",
+        answers: [
+          "Ambience",
+          "Mall"
+        ],
+        hint: "It involved sitting together, talking for far too long and a little fight. ☕",
+        message:
+          "I love how some of our best memories started from completely ordinary things. We didn't need anything extraordinary. Being together was enough.",
+        // photo: "photos/memory2.jpg",
+        caption: "One of those simple moments that became a memory."
+    },
+    //   {
+    //     title: "A Little Memory",
+    //     question: "What was one of the first things we did together?",
+    //     answers: [
+    //       "coffee",
+    //       "example answer"
+    //     ],
+    //     hint: "It involved sitting together, talking for far too long and probably ordering something. ☕",
+    //     message:
+    //       "I love how some of our best memories started from completely ordinary things. We didn't need anything extraordinary. Being together was enough.",
+    //     photo: "photos/memory2.jpg",
+    //     caption: "One of those simple moments that became a memory."
+    //   },
+
+        /* ----------------------------------------------------------
+         DOOR 3
+         ---------------------------------------------------------- */
+        {
+        title: "A Little Memory",
+        question: "Which is the first temple we went together and also visited other places nearby?",
+        answers: [
+          "Jagganath Temple",
+          "Jagganath",
+          "Jagannath"
+        ],
+        hint: "It involved sitting together, blessings and exploring places. ☕",
+        message:
+          "I love how we started our things, spending time together, and exploring the places in gurgaon",
+        // photo: "photos/memory2.jpg",
+        caption: "One of those simple moments that became a memory."
+      },
+
+
+      /* ----------------------------------------------------------
+         DOOR 4
+         ---------------------------------------------------------- */
+      {
+        title: "Our Little Secret",
+        question: "What nickname do I usually call you?",
+        answers: [
+          "Motuu",
+          "Jhalli"
+        ],
+        hint: "It's a shorter version of your name. ❤️",
+        message:
+          "There are names everyone can call you, and then there are names that somehow belong only to us.",
+        // photo: "photos/memory3.jpg",
+        caption: "A little memory for a little nickname."
+      },
+
+
+      /* ----------------------------------------------------------
+         DOOR 5
+         ---------------------------------------------------------- */
+      {
+        title: "The Funny Door 😂",
+        question: "Who usually overthinks more between us?",
+        answers: [
+          "anushka",
+          "you"
+        ],
+        hint: "You already know the answer. I'm not saying it because I value my life. 😂",
+        message:
+          "Okay, let's officially declare this question a diplomatic matter. 😂 Whatever the answer is, I love all the little things that make us 'us'.",
+        // photo: "photos/funny.jpg",
+        caption: "Evidence has been submitted. 😂"
+      },
+
+
+      /* ----------------------------------------------------------
+         DOOR 6 — CROPPED PHOTO PUZZLE
+         ---------------------------------------------------------- */
+      {
+        type: "crop",
+        title: "Can You Recognise This?",
+        question: "I've hidden most of the photograph. Where was this memory taken?",
+        answers: [
+          "Nainital",
+          "Dhaba",
+          "night travelling"
+        ],
+        hint: "Think about one of our trips / dates. The original photograph is much easier to recognise. 😉",
+        message:
+          "You recognised it! I love this memory because I don't just remember the place. I remember how happy I was being there with you.",
+        cropPhoto: "photos/crop-place.jpg"
+      },
+
+
+    //   /* ----------------------------------------------------------
+    //      DOOR 6
+    //      ---------------------------------------------------------- */
+    //   {
+    //     title: "My 25th Birthday",
+    //     question: "How many gifts did you give me when I turned 25?",
+    //     answers: [
+    //       "25",
+    //       "twenty five",
+    //       "twenty-five"
+    //     ],
+    //     hint: "You made a whole number of gifts because I was turning the same number of years. ❤️",
+    //     message:
+    //       "25 gifts. You put so much thought into making my birthday special, and I haven't forgotten it. This little website is one of my ways of giving some of that feeling back to you.",
+    //     photo: "photos/mybirthday.jpg",
+    //     caption: "The birthday that inspired this one."
+    //   },
+
+
+      /* ----------------------------------------------------------
+         DOOR 7
+         ---------------------------------------------------------- */
+      {
+        title: "The Yes ❤️",
+        question: "Which month did we get engaged?",
+        answers: [
+          "june",
+          "june 2026"
+        ],
+        hint: "It happened during the monsoon season, a few months before your birthday. 💍",
+        message:
+          "One of the most beautiful things about this year is that our story didn't just continue — it moved closer to becoming forever.",
+        photo: "photos/engagement.jpg",
+        caption: "One of the biggest little moments of our story."
+      },
+
+
+      /* ----------------------------------------------------------
+         DOOR 8
+         ---------------------------------------------------------- */
+      {
+        title: "The Adventure Ahead",
+        question: "What are we planning after our wedding?",
+        answers: [
+          "honeymoon"
+        ],
+        hint: "New places, too many photographs and probably arguments about where to eat. 😂",
+        message:
+          "A little adventure of our own. New places, good food, lots of photographs and hopefully enough time to just enjoy being together.",
+        photo: "photos/travel.jpg",
+        caption: "The next adventure is waiting."
+      },
+
+
+      /* ----------------------------------------------------------
+         DOOR 9
+         ---------------------------------------------------------- */
+      {
+        title: "The Big Day",
+        question: "What date are we getting married?",
+        answers: [
+          "2 december",
+          "2 december 2026",
+          "02 december",
+          "02 december 2026",
+          "2nd december",
+          "2nd december 2026"
+        ],
+        hint: "It's the date we've been planning for — 02/12/2026. ❤️",
+        message:
+          "02 December 2026. ❤️ I still get excited every time I think about it. The day when our 'us' officially becomes a lifetime.",
+        photo: "photos/wedding.jpg",
+        caption: "The next big chapter."
+      },
+
+
+      /* ----------------------------------------------------------
+         DOOR 10 — FINAL QUESTION
+         ---------------------------------------------------------- */
+      {
+        title: "The Final Door ❤️",
+        question: "What is one thing I want more than anything after all of this?",
+        answers: [
+          "you",
+          "us",
+          "forever",
+          "a life with you"
+        ],
+        hint: "It's not a thing. It's the person and the life I want beside me. ❤️",
+        message:
+          "You probably already know the answer. I don't need a question to tell you this one: I want a life with you — the ordinary days, the exciting days, the difficult days, the celebrations and everything in between. ❤️",
+        photo: "photos/final.jpg",
+        caption: "And this is only the beginning..."
+      }
+
+    ];
+
+
+    /* ============================================================
+       GAME STATE
+       ============================================================ */
+
+    let currentDoor = 0;
+    let unlockedDoors = 0;
+    let attempts = 0;
+    let hintShown = false;
+
+
+    /* ============================================================
+       SCREEN HELPERS
+       ============================================================ */
+
+    function showScreen(id) {
+
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById(id).classList.add("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+
+    function startQuiz() {
+
+      currentDoor = 0;
+      unlockedDoors = 0;
+
+      showScreen("questionScreen");
+      renderQuestion();
+
+    }
+
+
+    /* ============================================================
+       RENDER CURRENT QUESTION
+       ============================================================ */
+
+    function renderQuestion() {
+
+      const door = doors[currentDoor];
+
+      attempts = 0;
+      hintShown = false;
+
+      document.getElementById("progressText").textContent =
+        `Door ${currentDoor + 1} of ${doors.length}`;
+
+      document.getElementById("scoreText").textContent =
+        `Unlocked: ${unlockedDoors}`;
+
+      document.getElementById("progressBar").style.width =
+        `${(currentDoor / doors.length) * 100}%`;
+
+      document.getElementById("doorNumber").textContent =
+        `Door ${String(currentDoor + 1).padStart(2, "0")}`;
+
+      document.getElementById("doorIcon").textContent =
+        door.type === "crop" ? "🔎" : "🔐";
+
+      document.getElementById("questionTitle").textContent =
+        door.title;
+
+      document.getElementById("questionText").textContent =
+        door.question;
+
+      document.getElementById("answerInput").value = "";
+
+      const feedback = document.getElementById("feedback");
+      feedback.textContent = "";
+      feedback.className = "feedback";
+
+      const hintButton = document.getElementById("hintButton");
+      hintButton.classList.add("hidden");
+
+      const normalPhoto = document.getElementById("questionPhoto");
+      const cropPuzzle = document.getElementById("cropPuzzle");
+
+      normalPhoto.classList.add("hidden");
+      cropPuzzle.classList.add("hidden");
+
+      if (door.type === "crop") {
+
+        cropPuzzle.classList.remove("hidden");
+
+        document.getElementById("cropPhoto").src =
+          door.cropPhoto;
+
+      } else if (door.photo) {
+
+        normalPhoto.src = door.photo;
+        normalPhoto.classList.remove("hidden");
+
+      }
+
+      setTimeout(() => {
+        document.getElementById("answerInput").focus();
+      }, 150);
+
+    }
+
+
+    /* ============================================================
+       ANSWER NORMALIZATION
+       ------------------------------------------------------------
+       Makes answers case-insensitive and removes extra spaces.
+       ============================================================ */
+
+    function normalize(value) {
+
+      return value
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+
+    }
+
+
+    /* ============================================================
+       CHECK ANSWER
+       ============================================================ */
+
+    function checkAnswer() {
+
+      const input =
+        normalize(document.getElementById("answerInput").value);
+
+      const door = doors[currentDoor];
+
+      const feedback =
+        document.getElementById("feedback");
+
+      const questionCard =
+        document.getElementById("questionCard");
+
+      if (!input) {
+
+        feedback.textContent =
+          "You have to give me an answer first. 😄";
+
+        feedback.className =
+          "feedback error";
+
+        return;
+      }
+
+      const correct =
+        door.answers.some(answer =>
+          normalize(answer) === input
+        );
+
+      if (correct) {
+
+        unlockedDoors++;
+        showUnlockedMessage();
+
+        return;
+      }
+
+      /* -----------------------------------------------
+         WRONG ANSWER BEHAVIOUR
+         ----------------------------------------------- */
+
+      attempts++;
+
+      questionCard.classList.remove("shake");
+      void questionCard.offsetWidth;
+      questionCard.classList.add("shake");
+
+      if (attempts === 1) {
+
+        feedback.textContent =
+          "Nope 😂 Try again. I know you remember this one.";
+
+        feedback.className =
+          "feedback error";
+
+      } else if (attempts === 2) {
+
+        feedback.textContent =
+          "Still wrong! 😭 Okay, think a little harder. We were literally there together.";
+
+        feedback.className =
+          "feedback error";
+
+      } else {
+
+        feedback.textContent =
+          "Okay okay... I won't make you suffer. Here's a hint. 💡";
+
+        feedback.className =
+          "feedback hint";
+
+        document
+          .getElementById("hintButton")
+          .classList.remove("hidden");
+
+      }
+
+    }
+
+
+    /* ============================================================
+       SHOW HINT
+       ============================================================ */
+
+    function showHint() {
+
+      const door = doors[currentDoor];
+
+      const feedback =
+        document.getElementById("feedback");
+
+      feedback.textContent =
+        `💡 Hint: ${door.hint}`;
+
+      feedback.className =
+        "feedback hint";
+
+      hintShown = true;
+
+    }
+
+
+    /* ============================================================
+       SHOW UNLOCKED MESSAGE
+       ============================================================ */
+
+    function showUnlockedMessage() {
+
+      const door = doors[currentDoor];
+
+      showScreen("messageScreen");
+
+      document.getElementById("messageTitle").textContent =
+        door.title;
+
+      document.getElementById("hiddenMessage").textContent =
+        door.message;
+
+      const image =
+        document.getElementById("messagePhoto");
+
+      const caption =
+        document.getElementById("photoCaption");
+
+      if (door.photo) {
+
+        image.src = door.photo;
+        image.classList.remove("hidden");
+
+        if (door.caption) {
+
+          caption.textContent =
+            door.caption;
+
+          caption.classList.remove("hidden");
+
+        } else {
+
+          caption.classList.add("hidden");
+
+        }
+
+      } else {
+
+        image.classList.add("hidden");
+        caption.classList.add("hidden");
+
+      }
+
+      createConfetti(24);
+
+    }
+
+
+    /* ============================================================
+       NEXT DOOR
+       ============================================================ */
+
+    function nextDoor() {
+
+      currentDoor++;
+
+      if (currentDoor >= doors.length) {
+
+        showFinalScreen();
+
+        return;
+      }
+
+      showScreen("questionScreen");
+      renderQuestion();
+
+    }
+
+
+    /* ============================================================
+       FINAL SCREEN
+       ============================================================ */
+
+    function showFinalScreen() {
+
+      document.getElementById("progressBar").style.width = "100%";
+
+      showScreen("finalScreen");
+
+      createConfetti(70);
+
+    }
+
+
+    /* ============================================================
+       REVEAL FULL STORY
+       ============================================================ */
+
+    function revealStory() {
+
+      const story =
+        document.getElementById("storySection");
+
+      story.classList.add("visible");
+
+      document.getElementById("storyButton").textContent =
+        "❤️ Our story is here";
+
+      document.getElementById("storyButton").disabled =
+        true;
+
+      setTimeout(() => {
+
+        story.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      }, 150);
+
+    }
+
+
+    /* ============================================================
+       ENTER KEY SUPPORT
+       ============================================================ */
+
+    document
+      .getElementById("answerInput")
+      .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+          checkAnswer();
+        }
+
+      });
+
+
+    /* ============================================================
+       SIMPLE CONFETTI
+       ============================================================ */
+
+    function createConfetti(amount) {
+
+      const symbols = ["❤️", "✨", "🎉", "💗", "🌸"];
+
+      for (let i = 0; i < amount; i++) {
+
+        const piece =
+          document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.textContent =
+          symbols[Math.floor(Math.random() * symbols.length)];
+
+        piece.style.left =
+          `${Math.random() * 100}vw`;
+
+        piece.style.fontSize =
+          `${10 + Math.random() * 12}px`;
+
+        piece.style.animationDuration =
+          `${2.5 + Math.random() * 2.5}s`;
+
+        piece.style.animationDelay =
+          `${Math.random() * 0.5}s`;
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 6000);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
